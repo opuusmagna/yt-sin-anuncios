@@ -1,0 +1,23 @@
+{
+  "name": "yt-sin-anuncios",
+  "appName": "YouTube sin anuncios",
+  "version": "1.0.0",
+  "description": "Módulo de TizenBrew: YouTube TV sin anuncios y con SponsorBlock. Sin servidores propios ni analíticas.",
+  "packageType": "mods",
+  "websiteURL": "https://www.youtube.com/tv",
+  "main": "userScript.js",
+  "evaluateScriptOnDocumentStart": true,
+  "keys": [
+    "MediaPlayPause",
+    "MediaPlay",
+    "MediaPause",
+    "MediaStop",
+    "MediaFastForward",
+    "MediaRewind",
+    "MediaTrackNext",
+    "MediaTrackPrevious"
+  ],
+  "scripts": {
+    "test": "node test/prueba.js"
+  }
+}
