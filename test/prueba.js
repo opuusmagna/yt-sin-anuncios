@@ -183,6 +183,16 @@ const esperar = () => new Promise((r) => setTimeout(r, 20));
     assert.ok(!/\?\?/.test(sinComentarios), 'usa ??');
   });
 
+  await prueba('package.json abre bien en TizenBrew', () => {
+    const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
+    assert.strictEqual(pkg.packageType, 'mods');
+    assert.strictEqual(pkg.main, 'userScript.js');
+    assert.match(pkg.websiteURL, /^https:\/\/www\.youtube\.com\/tv/);
+    // Con evaluateScriptOnDocumentStart TizenBrew no navega al pulsar el módulo
+    // y en algunas TV no llega a abrir nada.
+    assert.ok(!pkg.evaluateScriptOnDocumentStart, 'no debe usar evaluateScriptOnDocumentStart');
+  });
+
   await prueba('solo se conecta a sponsor.ajay.app', () => {
     const sinComentarios = codigo.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/ .*$/gm, '');
     const urls = sinComentarios.match(/https?:\/\/[A-Za-z0-9.-]+/g) || [];
